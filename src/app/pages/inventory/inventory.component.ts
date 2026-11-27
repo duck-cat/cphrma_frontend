@@ -32,6 +32,9 @@ export class InventoryComponent implements OnInit {
     this.loadInventory();
     this.getSupplierInfo();
   }
+  getDropdownValue(){
+
+  }
   setColoum() {
     this.dataTransfer.setColumnData(this.inventoryColumns);
   }
@@ -78,10 +81,10 @@ export class InventoryComponent implements OnInit {
       
     })
   }
-  getSupplierInfo(){
+  getSupplierInfo(){debugger;
       this.inventoryService.getSupplierInfo().subscribe({
          next:(data:any)=>{
-          this.supplierInfo=data?.supplierInfo
+          this.supplierInfo=data?.supplierinfo
          }
       })
   }
@@ -89,9 +92,31 @@ export class InventoryComponent implements OnInit {
     try {
       debugger;
       if (eventType.action == 'edit') {
+        this.editInventory(eventType.rowData[0]);
       }
     } catch (e) {
       console.error(e);
     }
+  }
+  editInventory(data:any){
+      this.dialogRef=this.dialogServ.open(CommonDialogComponent,{
+      header: 'Edit Inventory',
+      width: '70%',
+      modal: true,
+      closable: true,
+      draggable: true,
+      breakpoints: {
+        '960px': '80vw',
+        '640px': '95vw',
+      },
+      data: {
+        fields: this.inventoryColumns,
+        layout: 'grid',
+        columns: 2,
+        initialValue:data,
+        dropdown:{supplier:this.supplierInfo }
+      },
+      
+    })
   }
 }

@@ -9,6 +9,14 @@ export const routes: Routes = [
       ),
     children: [
       {
+        path: 'dashboard',
+        loadComponent: () =>
+          import('./pages/dashboard/dashboard.component').then(
+            (m) => m.DashboardComponent,
+          ),
+        outlet: 'subpage',
+      },
+      {
         path: 'supplier',
         loadComponent: () =>
           import('./pages/supplier/supplier.component').then(
@@ -64,7 +72,7 @@ export const routes: Routes = [
         outlet: 'subpage',
       },{
          path:"*",
-         redirectTo:"inventory"
+         redirectTo:"dashboard"
       }
     ],
   },

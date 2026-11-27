@@ -33,7 +33,7 @@ export class CommonDialogComponent implements AfterViewInit {
   constructor(
     private ref: DynamicDialogRef,
     private config: DynamicDialogConfig,
-  ) {
+  ) {debugger;
     const data = this.config.data || {};
 
     this.fields = data.fields || [];
@@ -43,17 +43,28 @@ export class CommonDialogComponent implements AfterViewInit {
     this.layout = data.layout || 'grid';
 
     this.columns = data.columns || 2;
-
+     
     if (data.initialValue) {
       this.form.patchValue({
         dynamicForm: data.initialValue,
       });
     }
+    if(data.dropdown){
+       Object.keys(data.dropdown).forEach((key)=>{this.fields.map((res)=>{ if(res['field']==key){res['dropdownValue']=data?.dropdown?.[key]}}) });
+    }
+    
+  }
+  ngAfterViewInit(): void {
+
   }
 
-  ngAfterViewInit(): void {}
-
   submit(): void {
+
+    if (this.commonform?.form?.invalid) {
+      this.commonform.markAllAsTouched();
+      return;
+    }
+
     if (this.form.invalid) {
       this.dynamicControl.markAsTouched();
 
@@ -67,8 +78,7 @@ export class CommonDialogComponent implements AfterViewInit {
   }
 
   cancel(): void {
-    // Close without returning form data
-    this.ref.close(this?.commonform?.form?.value || {});
+    this.ref.close(null);
   }
 
   get dynamicControl(): FormControl {
