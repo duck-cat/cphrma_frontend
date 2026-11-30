@@ -1,0 +1,41 @@
+.masking-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  background: rgb(15 23 42 / 1%);
+  cursor: wait;
+}
+
+.masking-content {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.65rem;
+  background: #fff;
+  color: #164e3b;
+  font-weight: 600;
+}
+
+.masking-spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0.2rem solid #bcebdd;
+  border-top-color: #176b5b;
+  border-radius: 50%;
+  animation: masking-spin 0.75s linear infinite;
+}
+
+@keyframes masking-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masking-spinner {
+    animation: none;
+  }
+}

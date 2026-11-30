@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { BillComponent } from './bill.component';
 import { BillingRecord, BillingService } from '../../services/billing.service';
 import { of } from 'rxjs';
@@ -64,20 +64,50 @@ describe('BillComponent', () => {
 
     fixture = TestBed.createComponent(BillComponent);
     component = fixture.componentInstance;
-    fixture.detectChanges();
   });
 
   it('should create', () => {
+    fixture.detectChanges();
     expect(component).toBeTruthy();
   });
 
   it('should summarize paid and outstanding billings', () => {
+    fixture.detectChanges();
     expect(component.totalBilled).toBe(150);
     expect(component.totalPaid).toBe(110);
     expect(component.totalOutstanding).toBe(40);
   });
 
+  it('renders the grid and paginates more than 20 matching records', fakeAsync(() => {
+    fixture.detectChanges();
+    component.billings = Array.from({ length: 21 }, (_, index) => ({
+      ...billingRecords[0],
+      _rowIndex: index,
+      billNumber: `BILL-${index + 1}`,
+    }));
+    component.updateTableData();
+    fixture.detectChanges();
+    tick();
+    const history: HTMLElement = fixture.nativeElement.querySelector('.history-panel');
+    const next = history.querySelector<HTMLButtonElement>('.tabulator-page[data-page="next"]');
+
+    expect(history.querySelector('.tabulator-row')?.textContent).toContain('BILL-1');
+    expect(next?.disabled).toBeFalse();
+    next?.click();
+    tick();
+    expect(history.querySelector('.tabulator-row')?.textContent).toContain('BILL-21');
+    expect(next?.disabled).toBeTrue();
+
+    component.searchText = 'missing record';
+    component.updateTableData();
+    fixture.detectChanges();
+    tick();
+    expect(history.querySelector('.tabulator-footer')).not.toBeNull();
+    expect(history.querySelector('.tabulator-row')).toBeNull();
+  }));
+
   it('should filter billing history by status and customer search', () => {
+    fixture.detectChanges();
     component.statusFilter = 'Pending';
     component.searchText = 'acme';
 

@@ -13,6 +13,7 @@ type BillingDraft = Omit<BillingRecord, '_rowIndex'>;
   selector: 'app-bill',
   standalone: true,
   imports: [CommonModule, FormsModule, CommonFormComponent, CommonTableComponent],
+  providers: [CommonTableService],
   templateUrl: './bill.component.html',
   styleUrl: './bill.component.css',
 })

@@ -31,6 +31,7 @@ export class CommonTableComponent implements OnInit {
   tableContainer!: ElementRef<HTMLDivElement>;
   @ViewChild('actionMenu') actionMenu!: Menu;
   @Input() data: any[] = [];
+  @Input() maxHeight?: string;
   @Input() columns: any[] = [];
   @Output()eventTrigger:any=new EventEmitter<any>();
   appendTarget: HTMLElement | string | null | undefined = 'body';
@@ -126,7 +127,8 @@ export class CommonTableComponent implements OnInit {
 
       layout: 'fitColumns',
 
-      height: '100%',
+      height: this.maxHeight ? undefined : '100%',
+      maxHeight: this.maxHeight,
 
       pagination: true,
       paginationSize: 20,

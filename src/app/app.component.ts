@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
-//import {HomeService} from "./pages/home-page/home-page-data.service";
+import { MaskingComponent } from './shared/masking/masking.component';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, ButtonModule],
+  imports: [RouterOutlet, ButtonModule, MaskingComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 

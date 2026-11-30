@@ -76,8 +76,8 @@
       <span>{{ billings.length ? 'Change your search or filters.' : 'Add a billing record to start your history.' }}</span>
       <button *ngIf="!billings.length" class="button button-primary" type="button" (click)="openNewBilling()">Add billing</button>
     </div>
-    <div *ngIf="!loading && filteredBillings.length > 0" class="table-scroll">
-      <app-common-table (eventTrigger)="handleTableAction($event)"></app-common-table>
+    <div *ngIf="!loading" class="table-scroll">
+      <app-common-table maxHeight="32rem" (eventTrigger)="handleTableAction($event)"></app-common-table>
       <p class="table-footnote">Showing {{ filteredBillings.length }} of {{ billings.length }} billing record(s).</p>
     </div>
   </section>
