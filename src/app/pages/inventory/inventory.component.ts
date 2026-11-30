@@ -1,10 +1,9 @@
-import { Component, OnInit ,effect} from '@angular/core';
+import { Component, OnInit} from '@angular/core';
 import { CommonTableComponent } from '../../components/common-table/common-table.component';
 import { CommonTableService } from '../../components/common-table/common-table.service';
 import { columnsMap } from '../../shared/common-column.config';
 import {InventoryService} from "../../services/inventory.service";
 import { MessageService } from 'primeng/api';
-import {HomeService} from "../home-page/home-page-data.service";
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import {CommonDialogComponent} from "../../components/common-dialog/common-dialog.component";
 @Component({
@@ -19,13 +18,7 @@ export class InventoryComponent implements OnInit {
   inventoryData:any[]=[];
   dialogRef!:DynamicDialogRef;
   supplierInfo:any[]=[];
-  constructor(private dialogServ:DialogService,private eventServ:HomeService,private dataTransfer: CommonTableService,private inventoryService:InventoryService,private messageService:MessageService) {
-    effect(()=>{
-        let selectedMenu=this.eventServ.eventSignal();
-        if(selectedMenu.type=="inventory"){
-          this.addInventoryDialog();
-        }
-    });
+  constructor(private dialogServ:DialogService,private dataTransfer: CommonTableService,private inventoryService:InventoryService,private messageService:MessageService) {
   }
   ngOnInit(): void {
     this.setColoum();
@@ -60,7 +53,7 @@ export class InventoryComponent implements OnInit {
       },
     });
   }
-  addInventoryDialog(){
+  addNew(){
    this.dialogRef=this.dialogServ.open(CommonDialogComponent,{
       header: 'Add Inventory',
       width: '70%',

@@ -56,13 +56,13 @@
       </div>
       <div class="top-bar-right">
         <button
-          *ngIf="selectedMenu !== 'dashboard'"
+          *ngIf="addPage() as page"
           pButton
           pRipple
           icon="pi pi-plus"
           label="Add New"
           class="p-button-sm"
-          (click)="openAddNewDialog()"
+          (click)="page.addNew()"
         ></button>
       </div>
     </header>
@@ -76,7 +76,12 @@
         <!-- ── Data Table ── -->
         <div class="table-wrap">
          <!--<app-common-table (eventTrigger)="triggerAction($event)"></app-common-table>--> 
-         <router-outlet name="subpage"></router-outlet>
+         <!-- Render the current primary child and keep the Add action in sync. -->
+         <router-outlet
+           #childOutlet="outlet"
+           (activate)="syncAddPage(childOutlet)"
+           (deactivate)="syncAddPage(childOutlet)"
+         ></router-outlet>
         </div>
       }
     </div>

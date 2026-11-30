@@ -1,10 +1,9 @@
-import { Component, effect, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import {CommonTableComponent} from "../../components/common-table/common-table.component";
 import {CommonTableService} from "../../components/common-table/common-table.service";
 import {columnsMap} from "../../shared/common-column.config";
 import {SupplierService} from "../../services/supplier.service";
 import { MessageService } from 'primeng/api';
-import {HomeService} from "../home-page/home-page-data.service";
 import {Subscription} from "rxjs";
 import {CommonDialogComponent} from "../../components/common-dialog/common-dialog.component";
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
@@ -20,15 +19,7 @@ export class SupplierComponent implements OnInit ,OnDestroy {
   supplierDetails:any[]=[];
    supplierSub=new Subscription();
    dialogRef!:DynamicDialogRef;
-  constructor(private dialogServ:DialogService,private eventService:HomeService,private dataTransfer:CommonTableService,private supplierServ:SupplierService,private messageService:MessageService){
-     effect(()=>{
-        let selectedMenu=this.eventService.eventSignal();
-        console.log(selectedMenu);
-        if(selectedMenu.type=='supplier'){
-            this.addSupplier();
-        }
-        console.log("add event is called");
-     });
+  constructor(private dialogServ:DialogService,private dataTransfer:CommonTableService,private supplierServ:SupplierService,private messageService:MessageService){
 
   }
   ngOnInit(): void {
@@ -37,7 +28,7 @@ export class SupplierComponent implements OnInit ,OnDestroy {
     this.loadSupplier();
    
   }
-  addSupplier(){
+  addNew(){
     this.dialogRef = this.dialogServ.open(CommonDialogComponent, {
       header: 'Add Supplier',
       width: '70%',
@@ -56,10 +47,11 @@ export class SupplierComponent implements OnInit ,OnDestroy {
         initialValue: {},
       },
     });
-    this.dialogRef.onClose.subscribe((data)=>{
-      console.log(data);
-      this.addSupplierData(data);
-    })
+    this.dialogRef?.onClose.subscribe((data) => {
+      if (data != null) {
+        this.addSupplierData(data);
+      }
+    });
   }
 
    addSupplierData(data:any){

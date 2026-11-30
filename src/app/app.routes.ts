@@ -7,14 +7,15 @@ export const routes: Routes = [
       import('./pages/home-page/home-page.component').then(
         (m) => m.HomePageComponent,
       ),
+    // Use primary child routes for URLs such as /home/inventory.
     children: [
+      { path: '', pathMatch: 'full', redirectTo: 'inventory' },
       {
         path: 'dashboard',
         loadComponent: () =>
           import('./pages/dashboard/dashboard.component').then(
             (m) => m.DashboardComponent,
           ),
-        outlet: 'subpage',
       },
       {
         path: 'supplier',
@@ -22,7 +23,6 @@ export const routes: Routes = [
           import('./pages/supplier/supplier.component').then(
             (m) => m.SupplierComponent,
           ),
-        outlet: 'subpage',
       },
         {
         path: 'order',
@@ -30,14 +30,12 @@ export const routes: Routes = [
           import('./pages/order/order.component').then(
             (m) => m.OrderComponent,
           ),
-        outlet: 'subpage',
       },{
            path: 'inventory',
         loadComponent: () =>
           import('./pages/inventory/inventory.component').then(
             (m) => m.InventoryComponent,
           ),
-        outlet: 'subpage',
       },
       {
            path: 'customer',
@@ -45,7 +43,6 @@ export const routes: Routes = [
           import('./pages/customer/customer.component').then(
             (m) => m.CustomerComponent,
           ),
-        outlet: 'subpage',
       },
       {
            path: 'location',
@@ -53,7 +50,6 @@ export const routes: Routes = [
           import('./pages/location/location.component').then(
             (m) => m.LocationComponent,
           ),
-        outlet: 'subpage',
       },
       {
            path: 'billing',
@@ -61,7 +57,6 @@ export const routes: Routes = [
           import('./pages/bill/bill.component').then(
             (m) => m.BillComponent,
           ),
-        outlet: 'subpage',
       },
       {
            path: 'approvals',
@@ -69,7 +64,6 @@ export const routes: Routes = [
           import('./pages/approvals/approvals.component').then(
             (m) => m.ApprovalsComponent,
           ),
-        outlet: 'subpage',
       },{
          path:"*",
          redirectTo:"dashboard"
@@ -84,7 +78,8 @@ export const routes: Routes = [
       ),
   },
   {
-     path:"*",
-     redirectTo:"home"
+    path: '',
+    pathMatch: 'full',
+    redirectTo: 'home/inventory'
   }
 ];

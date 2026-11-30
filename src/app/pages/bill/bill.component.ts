@@ -1,8 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, effect, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BillingRecord, BillingService } from '../../services/billing.service';
-import { HomeService } from '../home-page/home-page-data.service';
 import { CommonFormComponent } from '../../components/common-form/common-form.component';
 import { CommonTableComponent } from '../../components/common-table/common-table.component';
 import { CommonTableService } from '../../components/common-table/common-table.service';
@@ -55,16 +54,9 @@ export class BillComponent implements OnInit {
 
   constructor(
     private billingService: BillingService,
-    private homeService: HomeService,
     private tableService: CommonTableService,
   ) {
     this.draft = this.createEmptyDraft();
-    effect(() => {
-      if (this.homeService.eventSignal()?.type === 'billing') {
-        this.homeService.eventSignal.set(null);
-        this.openNewBilling();
-      }
-    });
   }
 
   ngOnInit(): void {
@@ -133,6 +125,10 @@ export class BillComponent implements OnInit {
         this.loading = false;
       },
     });
+  }
+
+  addNew(): void {
+    this.openNewBilling();
   }
 
   openNewBilling(): void {

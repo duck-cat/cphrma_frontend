@@ -1,11 +1,10 @@
-import { Component, effect, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CommonTableComponent } from '../../components/common-table/common-table.component';
 import { CommonTableService } from '../../components/common-table/common-table.service';
 import { CommonDialogComponent } from '../../components/common-dialog/common-dialog.component';
 import { CustomerPayload, CustomerRecord, CustomerService } from '../../services/customer.service';
 import { columnsMap } from '../../shared/common-column.config';
-import { HomeService } from '../home-page/home-page-data.service';
 import { MessageService } from 'primeng/api';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { Subscription } from 'rxjs';
@@ -26,22 +25,19 @@ export class CustomerComponent implements OnInit, OnDestroy {
 
   constructor(
     private dialogService: DialogService,
-    private homeService: HomeService,
     private tableService: CommonTableService,
     private customerService: CustomerService,
     private messageService: MessageService,
   ) {
-    effect(() => {
-      if (this.homeService.eventSignal()?.type === 'customer') {
-        this.homeService.eventSignal.set(null);
-        this.openCustomerDialog();
-      }
-    });
   }
 
   ngOnInit(): void {
     this.tableService.setColumnData(this.customerColumns);
     this.loadCustomers();
+  }
+
+  addNew(): void {
+    this.openCustomerDialog();
   }
 
   openCustomerDialog(customer?: CustomerRecord): void {

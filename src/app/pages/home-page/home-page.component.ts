@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SidebarModule } from 'primeng/sidebar';
@@ -30,7 +30,10 @@ import {
 } from './home-page.config';
 import { CommonDialogComponent } from '../../components/common-dialog/common-dialog.component';
 import { RouterOutlet, Router } from '@angular/router';
-import {HomeService} from "./home-page-data.service";
+
+interface AddPage {
+  addNew(): void;
+}
 
 interface NavMenuItem {
   label: string;
@@ -63,7 +66,7 @@ interface NavMenuItem {
     RippleModule,
     CalendarModule,
   ],
-  providers: [MessageService, DialogService,HomeService],
+  providers: [MessageService, DialogService],
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.css',
 })
@@ -77,7 +80,7 @@ export class HomePageComponent implements OnInit, AfterViewInit {
   statusFilter: string | null = null;
   categoryFilter: string | null = null;
   loading = false;
-  activeMenu:string|null=null;
+  readonly addPage = signal<AddPage | null>(null);
   medType: any[] = [];
 
   menuItems: NavMenuItem[] = [];
@@ -304,7 +307,6 @@ export class HomePageComponent implements OnInit, AfterViewInit {
     private dialogService: DialogService,
     private dataTransfer: CommonTableService,
     private router: Router,
-    private eventService:HomeService
   ) {}
 
   ngOnInit(): void {
@@ -357,75 +359,13 @@ export class HomePageComponent implements OnInit, AfterViewInit {
   }
 
   selectMenu(key: string): void {
-    debugger;
     this.selectedMenu = key;
-    this.activeMenu = key;
-    if (key == 'dashboard') {
-      this.router.navigate([
-        '/home',
-        {
-          outlets: {
-            subpage: ['dashboard'],
-          },
-        },
-      ]);
-    } else if (key == 'approvals') {
-      this.router.navigate([
-        '/home',
-        {
-          outlets: {
-            subpage: ['approvals'],
-          },
-        },
-      ]);
-      this.loadApprovals();
-    } else if (key == 'supplier') {
-      this.router.navigate([
-        '/home',
-        {
-          outlets: {
-            // primary: ['home'],
-            subpage: ['supplier'],
-          },
-        },
-      ]);
-    } else if (key == 'orders') {
-      this.router.navigate([
-        '/home',
-        {
-          outlets: {
-            //    primary: ['home'],
-            subpage: ['order'],
-          },
-        },
-      ]);
-    } else if (key == 'inventory') {
-      this.router.navigate([
-        '/home',
-        {
-          outlets: {
-            subpage: ['inventory'],
-          },
-        },
-      ]);
-    } else if (key == 'customer') {
-      this.router.navigate([
-        '/home',
-        {
-          outlets: {
-            subpage: ['customer'],
-          },
-        },
-      ]);
-    } else if (key == 'billing') {
-      this.router.navigate([
-        '/home',
-        {
-          outlets: {
-            subpage: ['billing'],
-          },
-        },
-      ]);
+    // Navigate to a primary child route. Orders uses the singular URL segment.
+    if (key === 'settings') {
+      this.addPage.set(null);
+    } else if (['dashboard', 'approvals', 'supplier', 'orders', 'inventory', 'customer', 'billing'].includes(key)) {
+      this.router.navigate(['/home', key === 'orders' ? 'order' : key]);
+      if (key === 'approvals') this.loadApprovals();
     }
     this.clearFilters();
     this.navOpen = false;
@@ -453,36 +393,21 @@ export class HomePageComponent implements OnInit, AfterViewInit {
     this.editSidebarVisible = true;
   }
 
-  openAddNewDialog() {
-   // this.eventService.sendEvent.next(this.selectMenu);
-   if(this.activeMenu=='supplier'){
-    this.eventService.eventSignal.set({type:'supplier'});
-   }else if(this.activeMenu=='inventory'){
-    this.eventService.eventSignal.set({type:'inventory'});
-   }else if(this.activeMenu=='billing'){
-    this.eventService.eventSignal.set({type:'billing'});
-   }else if(this.activeMenu=='customer'){
-    this.eventService.eventSignal.set({type:'customer'});
-   }
-  
-   /* this.dialogRef = this.dialogService.open(CommonDialogComponent, {
-      header: 'Add Inventory',
-      width: '70%',
-      modal: true,
-      closable: true,
-      draggable: true,
-      breakpoints: {
-        '960px': '80vw',
-        '640px': '95vw',
-      },
-      data: {
-        title: 'Employee Details',
-        fields: this.columnsMap['inventory'],
-        layout: 'grid',
-        columns: 2,
-        initialValue: {},
-      },
-    });*/
+  syncAddPage(outlet: RouterOutlet): void {
+    // The outlet can activate while Angular is checking the shell for the first time.
+    queueMicrotask(() => {
+      const page: Partial<AddPage> | null = outlet.isActivated
+        ? outlet.component
+        : null;
+      this.addPage.set(typeof page?.addNew === 'function' ? (page as AddPage) : null);
+
+      if (outlet.isActivated) {
+        const path = outlet.activatedRoute.routeConfig?.path;
+        if (path) {
+          this.selectedMenu = path === 'order' ? 'orders' : path;
+        }
+      }
+    });
   }
 
   saveRow(): void {
