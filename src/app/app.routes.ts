@@ -9,7 +9,7 @@ export const routes: Routes = [
       ),
     // Use primary child routes for URLs such as /home/inventory.
     children: [
-      { path: '', pathMatch: 'full', redirectTo: 'inventory' },
+      { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       {
         path: 'dashboard',
         loadComponent: () =>
@@ -80,6 +80,6 @@ export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    redirectTo: 'home/inventory'
+    redirectTo: 'home/dashboard'
   }
 ];
