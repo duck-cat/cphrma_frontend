@@ -1,0 +1,28 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <header class="login-header">
+      <h1 class="app-name">Create your account</h1>
+      <p class="app-subtitle">Sign up for CPHRMA</p>
+    </header>
+
+    <form class="login-form" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="field-group">
+        <label for="signup-email">Email</label>
+        <input id="signup-email" type="email" formControlName="email" autocomplete="email" required maxlength="254" />
+      </div>
+      <div class="field-group">
+        <label for="signup-password">Password</label>
+        <input id="signup-password" type="password" formControlName="password"
+          autocomplete="new-password" aria-describedby="password-hint" required />
+        <small id="password-hint">Use at least 12 characters and no more than 128 bytes.</small>
+      </div>
+      @if (errorMessage) {
+        <p class="auth-error" role="alert">{{ errorMessage }}</p>
+      }
+      <button type="submit" class="btn-login" [disabled]="form.invalid || submitting">
+        {{ submitting ? 'Creating account…' : 'Create account' }}
+      </button>
+      <p class="auth-link">Already have an account? <a routerLink="/login">Sign in</a></p>
+    </form>
+  </div>
+</div>

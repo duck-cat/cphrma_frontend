@@ -30,6 +30,7 @@ import {
 } from './home-page.config';
 import { CommonDialogComponent } from '../../components/common-dialog/common-dialog.component';
 import { RouterOutlet, Router } from '@angular/router';
+import { AuthService } from '../../shared/auth/auth.service';
 
 interface AddPage {
   addNew(): void;
@@ -307,6 +308,7 @@ export class HomePageComponent implements OnInit, AfterViewInit {
     private dialogService: DialogService,
     private dataTransfer: CommonTableService,
     private router: Router,
+    private auth: AuthService,
   ) {}
 
   ngOnInit(): void {
@@ -370,6 +372,11 @@ export class HomePageComponent implements OnInit, AfterViewInit {
     this.clearFilters();
     this.navOpen = false;
     this.resetTableAsPerMenu();
+  }
+
+  signOut(): void {
+    this.auth.clearSession();
+    void this.router.navigate(['/login'], { replaceUrl: true });
   }
 
   toggleNav(): void {

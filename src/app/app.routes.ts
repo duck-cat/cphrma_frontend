@@ -1,8 +1,11 @@
 import { Routes } from '@angular/router';
+import { requireSession } from './shared/auth/auth.guard';
 //import {SupplierComponent} from "./pages/supplier/supplier.component";
 export const routes: Routes = [
   {
     path: 'home',
+    canActivate: [requireSession],
+    canActivateChild: [requireSession],
     loadComponent: () =>
       import('./pages/home-page/home-page.component').then(
         (m) => m.HomePageComponent,
@@ -76,6 +79,11 @@ export const routes: Routes = [
       import('./pages/login-page/login-page.component').then(
         (m) => m.LoginPageComponent,
       ),
+  },
+  {
+    path: 'signup',
+    loadComponent: () =>
+      import('./pages/signup-page/signup-page.component').then((m) => m.SignupPageComponent),
   },
   {
     path: '',

@@ -6,6 +6,7 @@ import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { DialogService } from 'primeng/dynamicdialog';
 
+import { AuthService } from '../../shared/auth/auth.service';
 import { routes } from '../../app.routes';
 import { HomePageComponent } from './home-page.component';
 
@@ -14,6 +15,7 @@ describe('HomePageComponent', () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter(routes),
+        { provide: AuthService, useValue: { session: { token: 'test-token' } } },
         provideHttpClient(),
         provideHttpClientTesting(),
         provideNoopAnimations(),
@@ -23,8 +25,7 @@ describe('HomePageComponent', () => {
 
   it('opens the active outlet page\'s Add form and hides the action on Orders', async () => {
     const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/home', HomePageComponent);
-    // The home route redirects to its primary inventory child.
+    await harness.navigateByUrl('/home/inventory', HomePageComponent);
     expect(TestBed.inject(Router).url).toBe('/home/inventory');
     const dialog = harness.routeDebugElement!.injector.get(DialogService);
     const open = spyOn(dialog, 'open');

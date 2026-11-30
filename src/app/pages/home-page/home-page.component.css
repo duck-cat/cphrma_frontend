@@ -99,6 +99,14 @@
   cursor: default;
 }
 
+.sign-out {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
 .nav-user:hover {
   background: transparent;
 }

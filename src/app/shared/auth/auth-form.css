@@ -1,0 +1,24 @@
+.auth-error,
+.auth-notice,
+.auth-link {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.auth-error {
+  color: #a32929;
+}
+
+.auth-notice,
+.auth-link a {
+  color: #176b5b;
+}
+
+.auth-link {
+  text-align: center;
+}
+
+.btn-login:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
